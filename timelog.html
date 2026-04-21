@@ -4,50 +4,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="하루기록">
-<title>하루 기록</title>
+<title>하루 기록 🎀</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 body {
-  background: #0f0f0f;
-  color: #f0f0f0;
+  background: #fff5f8;
+  color: #5a3a4a;
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
   min-height: 100vh;
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(circle at 20% 20%, #ffe4f0 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, #e8f4ff 0%, transparent 50%),
+                    radial-gradient(circle at 60% 10%, #f0e8ff 0%, transparent 40%);
 }
 
 header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #0f0f0f;
-  border-bottom: 1px solid #2a2a2a;
+  background: rgba(255,245,248,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid #ffd6e8;
   padding: 14px 20px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.header-left h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
-.header-date { font-size: 11px; color: #666; margin-top: 2px; }
+.header-left h1 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #e8729a;
+}
+
+.header-date {
+  font-size: 11px;
+  color: #c9a0b4;
+  margin-top: 2px;
+}
 
 .stats-pill {
-  background: rgba(200,244,100,0.15);
-  border: 1px solid rgba(200,244,100,0.3);
+  background: linear-gradient(135deg, #ffb7d5, #d4b0ff);
   border-radius: 20px;
   padding: 6px 14px;
   font-size: 12px;
-  color: #c8f464;
+  font-weight: 700;
+  color: white;
   white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(232,114,154,0.3);
 }
 
 .tabs {
   display: flex;
-  background: #0f0f0f;
-  border-bottom: 1px solid #2a2a2a;
+  background: rgba(255,245,248,0.92);
+  border-bottom: 2px solid #ffd6e8;
 }
 
 .tab {
@@ -55,170 +70,184 @@ header {
   padding: 12px 0;
   text-align: center;
   font-size: 14px;
-  font-weight: 500;
-  color: #666;
+  font-weight: 600;
+  color: #c9a0b4;
   border: none;
   background: none;
   cursor: pointer;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  margin-bottom: -2px;
 }
-.tab.active { color: #c8f464; border-bottom-color: #c8f464; }
+.tab.active { color: #e8729a; border-bottom-color: #e8729a; }
 
 main { padding: 16px; padding-bottom: 120px; }
 
 .add-section {
-  background: #181818;
-  border: 1px solid #2a2a2a;
-  border-radius: 16px;
-  padding: 16px;
+  background: white;
+  border: 2px solid #ffd6e8;
+  border-radius: 24px;
+  padding: 18px;
   margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(232,114,154,0.1);
 }
 
 .time-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .time-badge {
-  background: #c8f464;
-  color: #0f0f0f;
+  background: linear-gradient(135deg, #ffb7d5, #ff8ab5);
+  color: white;
   font-size: 15px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 8px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 14px;
   white-space: nowrap;
   flex-shrink: 0;
-  min-width: 60px;
+  min-width: 64px;
   text-align: center;
+  box-shadow: 0 3px 10px rgba(255,138,181,0.4);
 }
 
 .time-input {
-  background: #222;
-  border: 1px solid #333;
-  border-radius: 8px;
-  color: #f0f0f0;
+  background: #fff5f8;
+  border: 2px solid #ffd6e8;
+  border-radius: 12px;
+  color: #5a3a4a;
   font-size: 15px;
   padding: 7px 10px;
   width: 130px;
   outline: none;
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
 }
-.time-input:focus { border-color: #c8f464; }
+.time-input:focus { border-color: #ffb7d5; }
 
 .cat-row {
   display: flex;
   gap: 7px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .cat-btn {
   padding: 6px 13px;
   border-radius: 20px;
-  border: 1px solid #333;
-  background: #222;
-  color: #999;
+  border: 2px solid #ffd6e8;
+  background: #fff5f8;
+  color: #c9a0b4;
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  transition: all 0.15s;
 }
-.cat-btn.on { background: rgba(200,244,100,0.1); }
+.cat-btn.on {
+  background: linear-gradient(135deg, #ffb7d5, #d4b0ff);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 2px 8px rgba(232,114,154,0.3);
+}
 
 textarea {
   width: 100%;
-  background: #222;
-  border: 1px solid #333;
-  border-radius: 10px;
-  color: #f0f0f0;
+  background: #fff5f8;
+  border: 2px solid #ffd6e8;
+  border-radius: 16px;
+  color: #5a3a4a;
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
   font-size: 15px;
   line-height: 1.6;
-  padding: 12px;
+  padding: 12px 14px;
   resize: none;
   outline: none;
   min-height: 80px;
   display: block;
 }
-textarea:focus { border-color: rgba(200,244,100,0.5); }
-textarea::placeholder { color: #555; }
+textarea:focus { border-color: #ffb7d5; }
+textarea::placeholder { color: #dbb8c8; }
 
 .add-btn {
   display: block;
   width: 100%;
-  margin-top: 12px;
-  background: #c8f464;
-  color: #0f0f0f;
+  margin-top: 14px;
+  background: linear-gradient(135deg, #ff8ab5, #c47eff);
+  color: white;
   border: none;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 14px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
   cursor: pointer;
   letter-spacing: -0.3px;
+  box-shadow: 0 4px 15px rgba(232,114,154,0.4);
 }
-.add-btn:active { opacity: 0.75; }
+.add-btn:active { opacity: 0.8; transform: scale(0.98); }
 
 .day-group { margin-bottom: 24px; }
 
 .day-label {
-  font-size: 11px;
-  color: #555;
-  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e8729a;
   padding-bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.day-label::after { content:''; flex:1; height:1px; background:#222; }
+.day-label::after { content:''; flex:1; height:2px; background: linear-gradient(to right, #ffd6e8, transparent); border-radius: 2px; }
 
 .entry {
   display: flex;
   gap: 12px;
   padding: 12px 4px;
-  border-bottom: 1px solid #1e1e1e;
+  border-bottom: 1px solid #ffe8f2;
 }
 
 .entry-time {
   font-size: 12px;
-  color: #555;
+  color: #c9a0b4;
   min-width: 40px;
   padding-top: 3px;
   text-align: right;
   flex-shrink: 0;
+  font-weight: 600;
 }
 
 .entry-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  margin-top: 5px;
+  margin-top: 4px;
   flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255,182,213,0.3);
 }
 
 .entry-body { flex: 1; min-width: 0; }
 
 .entry-cat {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 3px;
+  letter-spacing: 0.3px;
 }
 
 .entry-text {
   font-size: 14px;
   line-height: 1.6;
-  color: #e0e0e0;
+  color: #7a5a6a;
   word-break: break-all;
 }
 
 .entry-del {
   background: none;
   border: none;
-  color: #444;
-  font-size: 18px;
+  color: #dbb8c8;
+  font-size: 16px;
   cursor: pointer;
   padding: 0 4px;
   align-self: flex-start;
@@ -226,10 +255,11 @@ textarea::placeholder { color: #555; }
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
 }
 
-.empty { text-align:center; padding:60px 20px; color:#555; }
-.empty-icon { font-size:40px; margin-bottom:12px; }
+.empty { text-align:center; padding:60px 20px; color:#c9a0b4; }
+.empty-icon { font-size:48px; margin-bottom:12px; }
 .empty p { font-size:14px; line-height:1.8; }
 
+/* STATS */
 .stat-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -238,50 +268,52 @@ textarea::placeholder { color: #555; }
 }
 
 .stat-card {
-  background: #181818;
-  border: 1px solid #2a2a2a;
-  border-radius: 14px;
-  padding: 14px;
+  background: white;
+  border: 2px solid #ffd6e8;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(232,114,154,0.08);
 }
 
-.stat-lbl { font-size: 11px; color: #555; margin-bottom: 6px; }
-.stat-val { font-size: 28px; font-weight: 700; color: #c8f464; }
-.stat-unit { font-size: 13px; color: #666; margin-left: 3px; }
+.stat-lbl { font-size: 11px; color: #c9a0b4; margin-bottom: 6px; font-weight: 600; }
+.stat-val { font-size: 28px; font-weight: 800; color: #e8729a; }
+.stat-unit { font-size: 13px; color: #c9a0b4; margin-left: 3px; font-weight: 600; }
 
 .sec-title {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #555;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #e8729a;
   margin-bottom: 14px;
 }
 
-.bar-item { margin-bottom: 12px; }
-.bar-lbl { display:flex; justify-content:space-between; font-size:13px; margin-bottom:5px; }
-.bar-lbl span:first-child { color:#ccc; }
-.bar-lbl span:last-child { color:#666; font-size:12px; }
-.bar-track { height:6px; background:#222; border-radius:3px; overflow:hidden; }
-.bar-fill { height:100%; border-radius:3px; }
+.bar-item { margin-bottom: 14px; }
+.bar-lbl { display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; font-weight:600; }
+.bar-lbl span:first-child { color:#7a5a6a; }
+.bar-lbl span:last-child { color:#c9a0b4; font-size:12px; }
+.bar-track { height:8px; background:#fff0f5; border-radius:4px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:4px; }
 
-.set-lbl { font-size:11px; color:#555; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:10px; }
+/* SETTINGS */
+.set-lbl { font-size:11px; color:#c9a0b4; font-weight:700; text-transform:uppercase; margin-bottom:10px; letter-spacing:0.5px; }
 .set-section { margin-bottom:24px; }
 
 .set-row {
-  background: #181818;
-  border: 1px solid #2a2a2a;
-  border-radius: 14px;
+  background: white;
+  border: 2px solid #ffd6e8;
+  border-radius: 16px;
   padding: 14px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(232,114,154,0.06);
 }
-.set-row span { font-size:14px; }
+.set-row span { font-size:14px; font-weight:600; color:#7a5a6a; }
 
 .toggle {
   width: 48px; height: 28px;
-  background: #333;
+  background: #ffd6e8;
   border-radius: 14px;
   position: relative;
   cursor: pointer;
@@ -289,7 +321,7 @@ textarea::placeholder { color: #555; }
   transition: background 0.2s;
   flex-shrink: 0;
 }
-.toggle.on { background: #c8f464; }
+.toggle.on { background: linear-gradient(135deg, #ff8ab5, #c47eff); }
 .toggle::after {
   content:'';
   position:absolute;
@@ -298,16 +330,18 @@ textarea::placeholder { color: #555; }
   border-radius:50%;
   top:3px; left:3px;
   transition:transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
 }
 .toggle.on::after { transform:translateX(20px); }
 
 select {
-  background: #222;
-  border: 1px solid #333;
-  border-radius: 8px;
-  color: #f0f0f0;
+  background: #fff5f8;
+  border: 2px solid #ffd6e8;
+  border-radius: 10px;
+  color: #7a5a6a;
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
   font-size: 13px;
+  font-weight: 600;
   padding: 7px 10px;
   outline: none;
 }
@@ -315,33 +349,34 @@ select {
 .danger-btn {
   width: 100%;
   padding: 14px;
-  background: rgba(255,80,80,0.08);
-  border: 1px solid rgba(255,80,80,0.25);
-  border-radius: 12px;
-  color: #ff5f5f;
+  background: #fff5f8;
+  border: 2px solid #ffb7d5;
+  border-radius: 16px;
+  color: #e8729a;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   font-family: -apple-system, 'Helvetica Neue', sans-serif;
   cursor: pointer;
   margin-top: 8px;
 }
-.danger-btn:active { background:rgba(255,80,80,0.18); }
+.danger-btn:active { background:#ffe4f0; }
 
 .toast {
   position: fixed;
   bottom: 32px;
   left: 50%;
   transform: translateX(-50%) translateY(80px);
-  background: #c8f464;
-  color: #0f0f0f;
+  background: linear-gradient(135deg, #ff8ab5, #c47eff);
+  color: white;
   padding: 12px 22px;
   border-radius: 30px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   z-index: 999;
   transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
   white-space: nowrap;
   pointer-events: none;
+  box-shadow: 0 4px 20px rgba(232,114,154,0.4);
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
@@ -353,16 +388,16 @@ select {
 
 <header>
   <div class="header-left">
-    <h1>⏱ 하루 기록</h1>
+    <h1>🎀 하루 기록</h1>
     <div class="header-date" id="hDate"></div>
   </div>
   <div class="stats-pill" id="hStats">오늘 0개</div>
 </header>
 
 <div class="tabs">
-  <button class="tab active" onclick="goTab('log',this)">기록</button>
-  <button class="tab" onclick="goTab('stats',this)">통계</button>
-  <button class="tab" onclick="goTab('settings',this)">설정</button>
+  <button class="tab active" onclick="goTab('log',this)">🌸 기록</button>
+  <button class="tab" onclick="goTab('stats',this)">✨ 통계</button>
+  <button class="tab" onclick="goTab('settings',this)">🎀 설정</button>
 </div>
 
 <main>
@@ -373,8 +408,8 @@ select {
         <input type="time" class="time-input" id="timeInput">
       </div>
       <div class="cat-row" id="catRow"></div>
-      <textarea id="textInput" placeholder="지금 뭐 했어? 솔직하게 그냥 써 😌" rows="3"></textarea>
-      <button class="add-btn" onclick="addEntry()">기록 추가</button>
+      <textarea id="textInput" placeholder="지금 뭐 했어? 솔직하게 그냥 써 🌸" rows="3"></textarea>
+      <button class="add-btn" onclick="addEntry()">🎀 기록 추가</button>
     </div>
     <div id="timeline"></div>
   </div>
@@ -398,7 +433,7 @@ select {
         <div class="stat-val" id="sTop" style="font-size:16px;padding-top:4px">—</div>
       </div>
     </div>
-    <div class="sec-title">카테고리 분포</div>
+    <div class="sec-title">🌷 카테고리 분포</div>
     <div id="catBars"></div>
   </div>
 
@@ -423,9 +458,9 @@ select {
       <div class="set-lbl">데이터</div>
       <div class="set-row">
         <span>전체 기록 수</span>
-        <span style="font-size:13px;color:#666" id="sCnt">0개</span>
+        <span style="font-size:13px;color:#c9a0b4;font-weight:600" id="sCnt">0개</span>
       </div>
-      <button class="danger-btn" onclick="clearAll()">⚠️ 전체 기록 삭제</button>
+      <button class="danger-btn" onclick="clearAll()">🗑️ 전체 기록 삭제</button>
     </div>
   </div>
 </main>
@@ -434,14 +469,14 @@ select {
 
 <script>
 var CATS = [
-  {name:'공부', emoji:'📚', color:'#60a5fa'},
-  {name:'일',   emoji:'💼', color:'#f59e0b'},
-  {name:'휴식', emoji:'🛋️', color:'#34d399'},
-  {name:'운동', emoji:'🏃', color:'#f87171'},
-  {name:'식사', emoji:'🍚', color:'#a78bfa'},
-  {name:'이동', emoji:'🚗', color:'#94a3b8'},
-  {name:'놀기', emoji:'🎮', color:'#fb923c'},
-  {name:'기타', emoji:'✏️', color:'#6b7280'}
+  {name:'공부', emoji:'📚', color:'#7ec8f0'},
+  {name:'일',   emoji:'💼', color:'#f0b87e'},
+  {name:'휴식', emoji:'🛋️', color:'#7edbb0'},
+  {name:'운동', emoji:'🏃', color:'#f07e9a'},
+  {name:'식사', emoji:'🍚', color:'#b87ef0'},
+  {name:'이동', emoji:'🚗', color:'#a0b8c8'},
+  {name:'놀기', emoji:'🎮', color:'#f0a07e'},
+  {name:'기타', emoji:'✏️', color:'#e8729a'}
 ];
 
 var entries = [];
@@ -454,23 +489,10 @@ try { entries = JSON.parse(localStorage.getItem('tl_e') || '[]'); } catch(e){ en
 try { var tmp = JSON.parse(localStorage.getItem('tl_c') || '{}'); cfg.notify=!!tmp.notify; cfg.interval=tmp.interval||60; } catch(e){}
 
 function pad(n){ return ('0'+n).slice(-2); }
-
-function isToday(d){
-  var n = new Date();
-  return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate();
-}
-function isYday(d){
-  var y = new Date(); y.setDate(y.getDate()-1);
-  return d.getFullYear()===y.getFullYear() && d.getMonth()===y.getMonth() && d.getDate()===y.getDate();
-}
-function esc(s){
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-}
-
-function getCat(name){
-  for(var i=0;i<CATS.length;i++){ if(CATS[i].name===name) return CATS[i]; }
-  return {name:name,emoji:'✏️',color:'#6b7280'};
-}
+function isToday(d){ var n=new Date(); return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate(); }
+function isYday(d){ var y=new Date(); y.setDate(y.getDate()-1); return d.getFullYear()===y.getFullYear()&&d.getMonth()===y.getMonth()&&d.getDate()===y.getDate(); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+function getCat(name){ for(var i=0;i<CATS.length;i++){ if(CATS[i].name===name) return CATS[i]; } return {name:name,emoji:'✏️',color:'#e8729a'}; }
 
 function init(){
   buildCats();
@@ -484,45 +506,34 @@ function init(){
 }
 
 function updateDate(){
-  var d = new Date();
-  var DAY = ['일','월','화','수','목','금','토'];
-  document.getElementById('hDate').textContent =
-    d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+DAY[d.getDay()];
+  var d=new Date();
+  var DAY=['일','월','화','수','목','금','토'];
+  document.getElementById('hDate').textContent=d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+DAY[d.getDay()];
 }
 
 function tickTime(){
-  var d = new Date();
-  var t = pad(d.getHours())+':'+pad(d.getMinutes());
-  document.getElementById('nowBadge').textContent = t;
-  var inp = document.getElementById('timeInput');
-  if(!inp.dataset.touched){ inp.value = t; }
+  var d=new Date();
+  var t=pad(d.getHours())+':'+pad(d.getMinutes());
+  document.getElementById('nowBadge').textContent=t;
+  var inp=document.getElementById('timeInput');
+  if(!inp.dataset.touched){ inp.value=t; }
 }
 
-document.getElementById('timeInput').addEventListener('input', function(){
-  this.dataset.touched = '1';
-});
+document.getElementById('timeInput').addEventListener('input',function(){ this.dataset.touched='1'; });
 
 function buildCats(){
-  var row = document.getElementById('catRow');
-  row.innerHTML = '';
+  var row=document.getElementById('catRow');
+  row.innerHTML='';
   for(var i=0;i<CATS.length;i++){
     (function(c){
-      var b = document.createElement('button');
-      b.className = 'cat-btn' + (c.name===selCat?' on':'');
-      b.textContent = c.emoji+' '+c.name;
-      b.style.borderColor = c.name===selCat ? c.color : '#333';
-      b.style.color = c.name===selCat ? c.color : '#999';
-      b.onclick = function(){
-        selCat = c.name;
-        var btns = document.querySelectorAll('.cat-btn');
-        for(var j=0;j<btns.length;j++){
-          btns[j].classList.remove('on');
-          btns[j].style.borderColor = '#333';
-          btns[j].style.color = '#999';
-        }
+      var b=document.createElement('button');
+      b.className='cat-btn'+(c.name===selCat?' on':'');
+      b.textContent=c.emoji+' '+c.name;
+      b.onclick=function(){
+        selCat=c.name;
+        var btns=document.querySelectorAll('.cat-btn');
+        for(var j=0;j<btns.length;j++){ btns[j].classList.remove('on'); }
         b.classList.add('on');
-        b.style.borderColor = c.color;
-        b.style.color = c.color;
       };
       row.appendChild(b);
     })(CATS[i]);
@@ -530,67 +541,52 @@ function buildCats(){
 }
 
 function addEntry(){
-  var text = document.getElementById('textInput').value.trim();
-  var timeVal = document.getElementById('timeInput').value;
-  if(!text){ toast('내용을 입력해줘 😅'); return; }
-
+  var text=document.getElementById('textInput').value.trim();
+  var timeVal=document.getElementById('timeInput').value;
+  if(!text){ toast('내용을 입력해줘 🌸'); return; }
   var ts;
-  if(timeVal){
-    var parts = timeVal.split(':');
-    var d = new Date();
-    d.setHours(parseInt(parts[0]), parseInt(parts[1]), 0, 0);
-    ts = d.toISOString();
-  } else {
-    ts = new Date().toISOString();
-  }
-
-  entries.unshift({id:Date.now(), ts:ts, cat:selCat, text:text});
+  if(timeVal){ var p=timeVal.split(':'); var d=new Date(); d.setHours(parseInt(p[0]),parseInt(p[1]),0,0); ts=d.toISOString(); }
+  else { ts=new Date().toISOString(); }
+  entries.unshift({id:Date.now(),ts:ts,cat:selCat,text:text});
   save();
   renderTimeline();
-  document.getElementById('textInput').value = '';
-  var inp = document.getElementById('timeInput');
-  delete inp.dataset.touched;
-  tickTime();
-  toast('✅ 기록됐어!');
+  document.getElementById('textInput').value='';
+  var inp=document.getElementById('timeInput'); delete inp.dataset.touched; tickTime();
+  toast('✨ 기록됐어!');
 }
 
 function renderTimeline(){
-  var cnt = 0;
-  for(var i=0;i<entries.length;i++){
-    if(isToday(new Date(entries[i].ts))) cnt++;
-  }
-  document.getElementById('hStats').textContent = '오늘 '+cnt+'개';
-  document.getElementById('sCnt').textContent = entries.length+'개';
-
-  var box = document.getElementById('timeline');
+  var cnt=0;
+  for(var i=0;i<entries.length;i++){ if(isToday(new Date(entries[i].ts))) cnt++; }
+  document.getElementById('hStats').textContent='오늘 '+cnt+'개';
+  document.getElementById('sCnt').textContent=entries.length+'개';
+  var box=document.getElementById('timeline');
   if(!entries.length){
-    box.innerHTML = '<div class="empty"><div class="empty-icon">📝</div><p>아직 기록이 없어요<br>지금 뭐 하고 있는지 적어봐요!</p></div>';
+    box.innerHTML='<div class="empty"><div class="empty-icon">🌸</div><p>아직 기록이 없어요<br>지금 뭐 하고 있는지 적어봐요!</p></div>';
     return;
   }
-
-  var groups = {};
+  var groups={};
   for(var i=0;i<entries.length;i++){
-    var d = new Date(entries[i].ts);
-    var k = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    var d=new Date(entries[i].ts);
+    var k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
     if(!groups[k]) groups[k]=[];
     groups[k].push(entries[i]);
   }
-
-  var keys = Object.keys(groups).sort(function(a,b){return b.localeCompare(a);});
-  var DAY = ['일','월','화','수','목','금','토'];
-  var html = '';
+  var keys=Object.keys(groups).sort(function(a,b){return b.localeCompare(a);});
+  var DAY=['일','월','화','수','목','금','토'];
+  var html='';
   for(var ki=0;ki<keys.length;ki++){
-    var k = keys[ki];
-    var d = new Date(k);
-    var lbl = isToday(d)?'오늘':isYday(d)?'어제':(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DAY[d.getDay()];
-    html += '<div class="day-group"><div class="day-label">'+lbl+'</div>';
-    var items = groups[k];
+    var k=keys[ki];
+    var d=new Date(k);
+    var lbl=isToday(d)?'🌸 오늘':isYday(d)?'🌷 어제':'🎀 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DAY[d.getDay()];
+    html+='<div class="day-group"><div class="day-label">'+lbl+'</div>';
+    var items=groups[k];
     for(var ii=0;ii<items.length;ii++){
-      var e = items[ii];
-      var ed = new Date(e.ts);
-      var t = pad(ed.getHours())+':'+pad(ed.getMinutes());
-      var co = getCat(e.cat);
-      html += '<div class="entry">'
+      var e=items[ii];
+      var ed=new Date(e.ts);
+      var t=pad(ed.getHours())+':'+pad(ed.getMinutes());
+      var co=getCat(e.cat);
+      html+='<div class="entry">'
         +'<div class="entry-time">'+t+'</div>'
         +'<div class="entry-dot" style="background:'+co.color+'"></div>'
         +'<div class="entry-body">'
@@ -600,121 +596,90 @@ function renderTimeline(){
         +'<button class="entry-del" onclick="del('+e.id+')">✕</button>'
       +'</div>';
     }
-    html += '</div>';
+    html+='</div>';
   }
-  box.innerHTML = html;
+  box.innerHTML=html;
 }
 
 function del(id){
-  if(!confirm('이 기록 삭제할까요?')) return;
-  var next = [];
+  if(!confirm('이 기록 삭제할까요? 🥺')) return;
+  var next=[];
   for(var i=0;i<entries.length;i++){ if(entries[i].id!==id) next.push(entries[i]); }
-  entries = next;
-  save();
-  renderTimeline();
+  entries=next; save(); renderTimeline();
 }
 
 function renderStats(){
-  var todayCnt=0, days=new Set? new Set():null;
-  var daySet={};
-  var cc={};
+  var todayCnt=0; var daySet={}; var cc={};
   for(var i=0;i<entries.length;i++){
-    var d = new Date(entries[i].ts);
+    var d=new Date(entries[i].ts);
     if(isToday(d)) todayCnt++;
-    daySet[d.toDateString()] = 1;
-    cc[entries[i].cat] = (cc[entries[i].cat]||0)+1;
+    daySet[d.toDateString()]=1;
+    cc[entries[i].cat]=(cc[entries[i].cat]||0)+1;
   }
-  var dayCount = Object.keys(daySet).length;
-
-  document.getElementById('sTodayN').innerHTML = todayCnt+'<span class="stat-unit">개</span>';
-  document.getElementById('sTotalN').innerHTML = entries.length+'<span class="stat-unit">개</span>';
-  document.getElementById('sDays').innerHTML = dayCount+'<span class="stat-unit">일</span>';
-
-  var sorted = Object.keys(cc).sort(function(a,b){return cc[b]-cc[a];});
-  if(sorted.length){
-    var top = getCat(sorted[0]);
-    document.getElementById('sTop').textContent = top.emoji+' '+sorted[0];
-    document.getElementById('sTop').style.color = top.color;
-    document.getElementById('sTop').style.fontSize = '15px';
-  }
-
-  var max = sorted.length ? cc[sorted[0]] : 1;
-  var bhtml = '';
+  document.getElementById('sTodayN').innerHTML=todayCnt+'<span class="stat-unit">개</span>';
+  document.getElementById('sTotalN').innerHTML=entries.length+'<span class="stat-unit">개</span>';
+  document.getElementById('sDays').innerHTML=Object.keys(daySet).length+'<span class="stat-unit">일</span>';
+  var sorted=Object.keys(cc).sort(function(a,b){return cc[b]-cc[a];});
+  if(sorted.length){ var top=getCat(sorted[0]); document.getElementById('sTop').textContent=top.emoji+' '+sorted[0]; document.getElementById('sTop').style.color=top.color; document.getElementById('sTop').style.fontSize='15px'; }
+  var max=sorted.length?cc[sorted[0]]:1;
+  var bhtml='';
   for(var i=0;i<sorted.length;i++){
-    var cat = sorted[i];
-    var co = getCat(cat);
-    var n = cc[cat];
-    var pct = Math.round(n/entries.length*100);
-    bhtml += '<div class="bar-item">'
-      +'<div class="bar-lbl"><span>'+co.emoji+' '+cat+'</span><span>'+n+'개 · '+pct+'%</span></div>'
-      +'<div class="bar-track"><div class="bar-fill" style="width:'+Math.round(n/max*100)+'%;background:'+co.color+'"></div></div>'
-      +'</div>';
+    var cat=sorted[i]; var co=getCat(cat); var n=cc[cat]; var pct=Math.round(n/entries.length*100);
+    bhtml+='<div class="bar-item"><div class="bar-lbl"><span>'+co.emoji+' '+cat+'</span><span>'+n+'개 · '+pct+'%</span></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(n/max*100)+'%;background:'+co.color+'"></div></div></div>';
   }
-  document.getElementById('catBars').innerHTML = bhtml;
+  document.getElementById('catBars').innerHTML=bhtml;
 }
 
-function goTab(name, el){
-  var tabs = document.querySelectorAll('.tab');
+function goTab(name,el){
+  var tabs=document.querySelectorAll('.tab');
   for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('active');
   el.classList.add('active');
-  var views = document.querySelectorAll('.view');
+  var views=document.querySelectorAll('.view');
   for(var i=0;i<views.length;i++) views[i].classList.remove('active');
   document.getElementById('view-'+name).classList.add('active');
   if(name==='stats') renderStats();
 }
 
 function loadCfg(){
-  document.getElementById('nToggle').classList.toggle('on', !!cfg.notify);
-  document.getElementById('intervalSel').value = cfg.interval;
+  document.getElementById('nToggle').classList.toggle('on',!!cfg.notify);
+  document.getElementById('intervalSel').value=cfg.interval;
 }
 
 function saveCfg(){
-  cfg.interval = parseInt(document.getElementById('intervalSel').value);
-  localStorage.setItem('tl_c', JSON.stringify(cfg));
+  cfg.interval=parseInt(document.getElementById('intervalSel').value);
+  localStorage.setItem('tl_c',JSON.stringify(cfg));
   if(cfg.notify){ clearInterval(ntimer); startTimer(); }
 }
 
 function toggleNotify(){
-  cfg.notify = !cfg.notify;
-  document.getElementById('nToggle').classList.toggle('on', cfg.notify);
-  localStorage.setItem('tl_c', JSON.stringify(cfg));
-  if(cfg.notify){
-    if(window.Notification && Notification.permission==='default') Notification.requestPermission();
-    startTimer();
-    toast('⏰ 알림 켰어!');
-  } else {
-    clearInterval(ntimer);
-    toast('알림 껐어');
-  }
+  cfg.notify=!cfg.notify;
+  document.getElementById('nToggle').classList.toggle('on',cfg.notify);
+  localStorage.setItem('tl_c',JSON.stringify(cfg));
+  if(cfg.notify){ if(window.Notification&&Notification.permission==='default') Notification.requestPermission(); startTimer(); toast('🎀 알림 켰어!'); }
+  else { clearInterval(ntimer); toast('알림 껐어'); }
 }
 
 function startTimer(){
   clearInterval(ntimer);
-  ntimer = setInterval(function(){
+  ntimer=setInterval(function(){
     toast('✏️ 기록할 시간!');
-    if(window.Notification && Notification.permission==='granted'){
-      new Notification('⏱ 하루 기록', {body:'지금 뭐 하고 있어? 기록해봐 😊'});
-    }
-  }, cfg.interval*60*1000);
+    if(window.Notification&&Notification.permission==='granted'){ new Notification('🎀 하루 기록',{body:'지금 뭐 하고 있어? 기록해봐 🌸'}); }
+  },cfg.interval*60*1000);
 }
 
 function clearAll(){
-  if(!confirm('정말 전체 삭제할까요? 되돌릴 수 없어요.')) return;
-  entries = [];
-  save();
-  renderTimeline();
-  toast('🗑️ 삭제됐어');
+  if(!confirm('정말 전체 삭제할까요? 🥺 되돌릴 수 없어요.')) return;
+  entries=[]; save(); renderTimeline(); toast('🗑️ 삭제됐어');
 }
 
 function toast(msg){
-  var el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  toastTimer=setTimeout(function(){ el.classList.remove('show'); },2200);
 }
 
-function save(){ localStorage.setItem('tl_e', JSON.stringify(entries)); }
+function save(){ localStorage.setItem('tl_e',JSON.stringify(entries)); }
 
 init();
 </script>
